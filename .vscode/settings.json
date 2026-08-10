@@ -1,0 +1,17 @@
+{
+    "[cpp]": {
+        "editor.defaultFormatter": "ms-vscode.cpptools",
+        "editor.autoIndent": "full",
+        "editor.autoClosingBrackets": "always",
+        "editor.trimAutoWhitespace": false,
+        "editor.detectIndentation": false,
+        "editor.insertSpaces": true,
+        "editor.tabSize": 4,
+        "editor.formatOnType": true,
+        "editor.formatOnPaste": true,
+        "editor.formatOnSave": false,
+        "files.trimTrailingWhitespace": false
+    },
+    "C_Cpp.formatting": "vcFormat",
+    "C_Cpp.vcFormat.space.insertAfterSemicolon": true
+}
