@@ -192,7 +192,33 @@ public:
         // * 给出的去重方案: 1.set; 2.直接vector处理; 3.对输出的三个数进行精准的分情况讨论
     }
 
-    //2026/08/10, 先睡觉了, 明天再进行将固定点固定在三元最左侧的算法
     // TODO: 尝试将固定点固定在三元最左侧的算法
 
+    std::vector<std::vector<int>> threeSum_method5(std::vector<int>& nums) {
+        std::vector<std::vector<int>> res;
+        sort(nums.begin(), nums.end());
+        int n = static_cast<int>(nums.size());
+        for (int i = 0; i < n; ++i) {
+            int left_index = i + 1, right_index = n - 1;
+            //left_index: i+1->, right_index: <-n-1
+            if (i > 0 && nums[i] == nums[i - 1]) {
+                continue;   //外层去重
+            }
+            while (left_index < right_index) { //i < left_index < right_index
+                int sum = nums[i] + nums[left_index] + nums[right_index];
+                if (sum < 0) ++left_index;
+                else if (sum > 0) --right_index;
+                else // sum == 0
+                {
+                    res.push_back({ nums[i], nums[left_index], nums[right_index] });
+                    while (left_index < right_index && nums[left_index] == nums[left_index + 1]) ++left_index;
+                    while (left_index < right_index && nums[right_index] == nums[right_index - 1]) --right_index;
+                    ++left_index;
+                    --right_index;
+                }
+            }
+        }
+        return res;
+    }
+    
 };
