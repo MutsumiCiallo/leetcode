@@ -21,15 +21,47 @@ n == height.length
 0 <= height[i] <= 104
 */
 
-//left: m, right: n
-//面积公式: MaxArea = min(height[m], height[n]) * (n-m)
+//面积公式: MaxArea = min(height[left], height[right]) * (right - left)
 
 #include <iostream>
 #include <vector>
 
 class Solution {
 public:
-    int maxArea(std::vector<int>& height) {
+    int maxArea_method1(std::vector<int>& height) {
+        //先写个暴力解, 预计复杂度为O(n^2)
+        int maxArea = 0;
+        int n = static_cast<int>(height.size());
+        for (int left = 0; left < n - 1; ++left) {
+            for (int right = left + 1; right < n; ++right) {
+                int Area = std::min(height[left], height[right]) * (right - left);
+                maxArea = std::max(Area, maxArea);
+            }
+        }
+        return maxArea;
+    }
 
+    int maxArea_method2(std::vector<int>& height) {
+        int maxArea = 0;
+        // ? 根据面积公式来看, 先把两个指针定在左右两端往中间查找, 就可在最初保持宽度最大, 缩小用高度来弥补宽度的损失
+        // ? 应当移动较短边, 才有可能遇到更高的边来补偿宽度损失.
+        // ? 有道理的, 下面尝试code
+        
+        int n = static_cast<int>(height.size());
+        int left = 0, right = n - 1;
+
+        while (left < right) {
+            maxArea = std::max(maxArea, std::min(height[left], height[right]) * (right - left));
+            if (height[left] < height[right]) {
+                ++left;
+            }
+            else {
+                --right;
+            }
+        }
+        return maxArea;
+
+        // * 总结: 双指针法在此题至关重要
+        // * 对题目的模型理解完全, 代码的精炼度才能提升
     }
 };
