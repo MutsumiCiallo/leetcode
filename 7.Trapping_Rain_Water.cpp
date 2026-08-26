@@ -150,20 +150,41 @@ public:
 
     // 经过codex的提示, 我最初思路就有缺陷, 可以去想每一个i的位置头上最多能存多少水才是正确的
     // for(int i = 0; i < n; ++i)
-    // rain_water[i] = std::min(left_max, right_max)
-    // res += rain_water[i] - height[i]
+    // rain_water[i] = std::min(left_max, right_max) - height[i]
+    // res += rain_water[i]
     // 对于每一个i, 重复扫描了左边和右边的最高柱子
     // 可以存在数组中, 对于每个位置, 其左侧最高柱子会是谁存在left_max[n]中, 右侧同理
     // 明天再写吧, 今天乏了
-
+    
+    int trap_method2(std::vector<int>& height) {
+        // * 1. 对于每个i左侧柱子的最高会是哪个i
+        int n = static_cast<int>(height.size());
+        std::vector<int> left_max(n, 0);
+        int left_max_temp = 0;
+        for (int i = 1; i < n; ++i) {
+            left_max_temp = std::max(left_max_temp, height[i - 1]);
+            left_max[i] = left_max_temp;
+        }
+        //debug
+        //for_each(left_max.begin(), left_max.end(), [](int& a) {std::cout << a << "."; });
+        //std::cout << std::endl;
+        // * 右侧同理
+        std::vector<int> right_max(n, 0);
+        int right_max_temp = 0;
+        for (int i = n - 2; i >= 0; --i) {
+            right_max_temp = std::max(right_max_temp, height[i + 1]);
+            right_max[i] = right_max_temp;
+        }
+        //debug
+        //for_each(right_max.begin(), right_max.end(), [](int& a) {std::cout << a << "."; });
+        int res = 0;
+        for (int i = 0; i < n; ++i) {
+            int temp = std::min(left_max[i], right_max[i]) - height[i];
+            if (temp > 0) {
+                res += temp;
+            }
+        }
+        //std::cout << std::endl;
+        return res;
+    }
 };
-
-
-int main() {
-    // ? 检查逻辑没问题, 应该是哪出了小问题, debug一下
-    // ? 找到问题了, 傻了把flag值变化写在break之后了
-    // ? 此时想到个加快的方法, 你左边没找到就没必要找右边了, 可以在右边判断加上左边的flag
-    std::vector<int> height = { 0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1 };
-    Solution Solution_traprainwater;
-
-}
